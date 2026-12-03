@@ -1,0 +1,44 @@
+[project]
+name = "cotiqa"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+
+# torch 2.9.1+cu128 so that the official FlashAttention-3 wheel applies (Hopper-class GPUs);
+# SDPA attention (--attn sdpa) works on older GPUs.
+dependencies = [
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "flash-attn-3==3.0.1; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "transformers==4.57.1",
+    "tokenizers==0.22.2",
+    "huggingface-hub==0.36.2",
+    "safetensors==0.8.0",
+    "peft==0.17.1",
+    "accelerate==1.10.1",
+    "qwen-vl-utils==0.0.14",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "pillow==13.0.0",
+    "av==18.1.0",
+    "pyyaml==6.0.3",
+    "jsonschema==4.26.0",
+    "tqdm",
+]
+
+[dependency-groups]
+# rationale generation (scripts/reasondata/generate_rationales.py, Anthropic backend)
+reasondata = ["anthropic==2.3.0", "openpyxl==3.1.5"]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+flash-attn-3 = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

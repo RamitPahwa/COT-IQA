@@ -1,0 +1,529 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Grounded IQA rationale record (draft v0.1, 2026-10-25)",
+ "type": "object",
+ "required": [
+  "id",
+  "dataset",
+  "image",
+  "ground_truth",
+  "rationale",
+  "provenance"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "dataset": {
+   "type": "string"
+  },
+  "image": {
+   "type": "string",
+   "description": "path relative to the data root; images are not redistributed"
+  },
+  "split": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "train",
+    "val",
+    "test",
+    "bench",
+    "synth",
+    null
+   ]
+  },
+  "ground_truth": {
+   "type": "object",
+   "required": [
+    "score",
+    "score_range",
+    "higher_is_better"
+   ],
+   "properties": {
+    "score": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "score_range": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "higher_is_better": {
+     "type": "boolean"
+    },
+    "score_type": {
+     "type": "string",
+     "enum": [
+      "mos",
+      "dmos",
+      "elo",
+      "other",
+      "none"
+     ]
+    },
+    "score_1_5": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "score mapped to the 1-5 ACR scale; approximate for non-ACR sets"
+    },
+    "distortion": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "type_id": {
+       "type": [
+        "string",
+        "integer",
+        "null"
+       ]
+      },
+      "type_name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "category": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "level": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "level_scale": {
+       "type": [
+        "array",
+        "null"
+       ],
+       "items": {
+        "type": "integer"
+       }
+      },
+      "severity": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "none",
+        "slight",
+        "moderate",
+        "strong",
+        "severe",
+        "extreme",
+        null
+       ]
+      },
+      "source": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "filename",
+        "metadata",
+        "manifest",
+        null
+       ]
+      }
+     }
+    },
+    "reference_available": {
+     "type": "boolean"
+    },
+    "generation_prompt": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "AIGC sets: the text prompt that produced the image"
+    }
+   }
+  },
+  "hints": {
+   "type": "object",
+   "description": "what the generator was shown besides the image; recorded so the conditioning is auditable",
+   "properties": {
+    "saliency_regions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "scale": {
+        "type": "string"
+       },
+       "grid": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "cells": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         }
+        }
+       },
+       "mass": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "expert_score_1_5": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "where_hint": {
+     "type": "object",
+     "description": "position hint handed to the generator: from the model's own saliency-register map (source = maps file) or the ground-truth box (oracle_box)",
+     "properties": {
+      "cells": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       }
+      },
+      "position": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "mass_top": {
+       "type": "number"
+      },
+      "source": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "rationale": {
+   "type": "object",
+   "required": [
+    "global_impression",
+    "observations",
+    "directions_for_improvement",
+    "issues_to_avoid",
+    "score"
+   ],
+   "properties": {
+    "global_impression": {
+     "type": "string",
+     "minLength": 20
+    },
+    "observations": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "aspect",
+       "severity",
+       "location",
+       "evidence"
+      ],
+      "properties": {
+       "aspect": {
+        "type": "string",
+        "enum": [
+         "sharpness",
+         "noise",
+         "compression",
+         "color",
+         "exposure",
+         "contrast",
+         "geometry",
+         "generative_artifacts",
+         "composition",
+         "other",
+         "blur",
+         "transmission",
+         "tone",
+         "spatial",
+         "environment",
+         "processing",
+         "generative"
+        ]
+       },
+       "severity": {
+        "type": "string",
+        "enum": [
+         "none",
+         "slight",
+         "moderate",
+         "strong",
+         "severe",
+         "extreme"
+        ]
+       },
+       "location": {
+        "type": "object",
+        "required": [
+         "kind",
+         "description"
+        ],
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "global",
+           "region",
+           "object"
+          ]
+         },
+         "description": {
+          "type": "string"
+         },
+         "grid_cells": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           }
+          }
+         }
+        }
+       },
+       "evidence": {
+        "type": "string",
+        "minLength": 10
+       }
+      }
+     }
+    },
+    "distortion_identified": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "type_name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "category": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "confidence": {
+       "type": "string",
+       "enum": [
+        "low",
+        "medium",
+        "high"
+       ]
+      }
+     }
+    },
+    "directions_for_improvement": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "issues_to_avoid": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "score": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 5
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "generator",
+    "prompt_id",
+    "conditioned_on"
+   ],
+   "properties": {
+    "generator": {
+     "type": "string"
+    },
+    "generator_version": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "prompt_id": {
+     "type": "string"
+    },
+    "conditioned_on": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "image",
+       "score",
+       "distortion_label",
+       "saliency_hints",
+       "generation_prompt",
+       "reference_image",
+       "where_hint"
+      ]
+     }
+    },
+    "timestamp": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "verification": {
+   "type": "object",
+   "properties": {
+    "schema_ok": {
+     "type": "boolean"
+    },
+    "distortion_match": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "expected": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "found": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "match": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "level": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "type",
+        "category",
+        "none",
+        null
+       ]
+      }
+     }
+    },
+    "severity_match": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "score_abs_err": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "blind_score_1_5": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "the generator's score for the image when shown no label"
+    },
+    "blind_score_abs_err": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "human": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "checked": {
+       "type": "boolean"
+      },
+      "verdict": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "accurate",
+        "partly",
+        "wrong",
+        null
+       ]
+      },
+      "annotator": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

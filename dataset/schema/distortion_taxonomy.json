@@ -1,0 +1,2243 @@
+{
+ "version": "2026-10-25",
+ "families": {
+  "noise": "random or patterned pixel-level fluctuation added to the signal",
+  "blur": "loss of fine detail from optics, motion, filtering or resampling",
+  "compression": "codec artefacts: blocking, ringing, smearing, banding, palette reduction",
+  "transmission": "channel errors and misplaced or corrupted blocks and patches",
+  "color": "saturation, cast, fringing, chroma smearing",
+  "tone": "exposure, brightness, contrast, sharpening, tone mapping, uneven illumination",
+  "spatial": "pixelation, aliasing, geometric warps",
+  "environment": "scene-side degradation: haze, fog, rain, snow",
+  "processing": "artefacts left by enhancement, restoration or retouching algorithms",
+  "generative": "artefacts of learned generators: implausible structure, hallucinated texture",
+  "null": "no distortion, or an intentional effect that resembles one"
+ },
+ "leaves": [
+  {
+   "id": "white_gaussian_noise",
+   "name": "white Gaussian noise",
+   "family": "noise",
+   "aliases": [
+    "additive Gaussian noise",
+    "white noise",
+    "additive white Gaussian noise",
+    "AWGN",
+    "white Gaussian noise",
+    "Gaussian noise",
+    "Gaussian white noise",
+    "Gaussian noise in RGB space",
+    "WN"
+   ],
+   "cues": "fine random speckle of equal strength everywhere, visible first in flat areas and shadows",
+   "truth": {
+    "kadid10k": "11",
+    "tid2013": "1",
+    "csiq": "AWGN",
+    "live_r2": "wn",
+    "imagenet_c": "gaussian_noise",
+    "dq495k": "Gaussian noise in RGB space"
+   },
+   "soft": [
+    "spaq:Noisiness",
+    "koniqpp:artifacts",
+    "seagull3k:noise"
+   ],
+   "synth": "kadis:imnoisegauss",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "chroma_noise",
+   "name": "colour-channel noise",
+   "family": "noise",
+   "aliases": [
+    "white noise in color component",
+    "white noise in color components",
+    "additive noise in color components",
+    "Gaussian noise in YCrCb space",
+    "Gaussian noise (chromatic)",
+    "chroma noise",
+    "colour noise",
+    "color noise"
+   ],
+   "cues": "coloured speckle, magenta and green blotches, stronger in chroma than in luminance",
+   "truth": {
+    "kadid10k": "12",
+    "tid2013": "2",
+    "dq495k": "Gaussian noise in YCrCb space"
+   },
+   "soft": [],
+   "synth": "kadis:imnoisecolorcomp",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "spatially_correlated_noise",
+   "name": "spatially correlated noise",
+   "family": "noise",
+   "aliases": [
+    "spatially correlated noise",
+    "correlated noise",
+    "low-frequency noise",
+    "blotchy noise"
+   ],
+   "cues": "clumpy, blotchy grain with visible low-frequency structure",
+   "truth": {
+    "tid2013": "3",
+    "dq495k": "Spatially correlated noise"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "masked_noise",
+   "name": "masked noise",
+   "family": "noise",
+   "aliases": [
+    "masked noise"
+   ],
+   "cues": "noise concentrated in textured regions and hidden in flat ones",
+   "truth": {
+    "tid2013": "4"
+   },
+   "soft": [],
+   "synth": "python:hard",
+   "directional": false,
+   "note": "TID2013 only"
+  },
+  {
+   "id": "high_frequency_noise",
+   "name": "high-frequency noise",
+   "family": "noise",
+   "aliases": [
+    "high frequency noise",
+    "high-frequency noise"
+   ],
+   "cues": "very fine, almost pixel-level speckle without clumps",
+   "truth": {
+    "tid2013": "5"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "TID2013 only"
+  },
+  {
+   "id": "impulse_noise",
+   "name": "impulse noise",
+   "family": "noise",
+   "aliases": [
+    "impulse noise",
+    "salt and pepper",
+    "salt-and-pepper",
+    "pepper noise",
+    "salt noise",
+    "bipolar noise"
+   ],
+   "cues": "isolated black and white pixels scattered over the image",
+   "truth": {
+    "kadid10k": "13",
+    "tid2013": "6",
+    "imagenet_c": "impulse_noise",
+    "dq495k": "Impulse noise"
+   },
+   "soft": [],
+   "synth": "kadis:imnoiseimpulse",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "multiplicative_speckle_noise",
+   "name": "multiplicative (speckle) noise",
+   "family": "noise",
+   "aliases": [
+    "multiplicative noise",
+    "multiplicative Gaussian noise",
+    "speckle noise",
+    "speckle"
+   ],
+   "cues": "grain whose strength scales with brightness: strongest in bright areas, faint in shadows",
+   "truth": {
+    "kadid10k": "14",
+    "tid2013": "19",
+    "imagenet_c": "speckle_noise",
+    "dq495k": "Speckle noise"
+   },
+   "soft": [],
+   "synth": "kadis:imnoisemultiplicative",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "shot_poisson_noise",
+   "name": "shot (Poisson) noise",
+   "family": "noise",
+   "aliases": [
+    "shot noise",
+    "Poisson noise",
+    "photon noise"
+   ],
+   "cues": "signal-dependent grain, heavier in dark regions of an under-lit photo",
+   "truth": {
+    "imagenet_c": "shot_noise",
+    "dq495k": "Poisson noise"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "pink_noise",
+   "name": "pink (1/f) noise",
+   "family": "noise",
+   "aliases": [
+    "pink noise",
+    "additive pink Gaussian noise",
+    "fnoise",
+    "1/f noise"
+   ],
+   "cues": "coarse, cloud-like grain with more energy at low frequencies",
+   "truth": {
+    "csiq": "fnoise"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "uniform_noise",
+   "name": "uniform noise",
+   "family": "noise",
+   "aliases": [
+    "uniform noise",
+    "uniform white noise",
+    "uniform noise (chromatic)"
+   ],
+   "cues": "even, flat-looking grain without the bell-shaped intensity of Gaussian noise",
+   "truth": {},
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "BAPPS, NITS-IQA"
+  },
+  {
+   "id": "comfort_noise",
+   "name": "comfort noise",
+   "family": "noise",
+   "aliases": [
+    "comfort noise"
+   ],
+   "cues": "codec-synthesised fake grain or texture that replaces real detail",
+   "truth": {
+    "tid2013": "20"
+   },
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "TID2013, PIPAL"
+  },
+  {
+   "id": "sensor_grain",
+   "name": "sensor / low-light grain",
+   "family": "noise",
+   "aliases": [
+    "grainy",
+    "graininess",
+    "grain",
+    "noisiness",
+    "film grain",
+    "ISO noise",
+    "low-light noise",
+    "digital noise",
+    "sensor noise",
+    "high-ISO noise",
+    "noisy"
+   ],
+   "cues": "irregular luminance and colour grain from a real sensor, strongest in dark and shadow regions and at high ISO",
+   "truth": {},
+   "soft": [
+    "spaq:Noisiness",
+    "koniqpp:artifacts",
+    "seagull3k:noise",
+    "clive:Grainy",
+    "vida_ugc:noise"
+   ],
+   "synth": "kadis:imgrain (extra operator, unverified)",
+   "directional": false,
+   "note": "the authentic counterpart of the synthetic noise leaves; CID2013 graininess, LIVE-Qualcomm artifacts, 3DCC ISO / low-light noise"
+  },
+  {
+   "id": "pattern_noise_other",
+   "name": "other patterned noise",
+   "family": "noise",
+   "aliases": [
+    "checkerboard artifact",
+    "blue noise",
+    "coloured noise",
+    "colored noise",
+    "perlin noise",
+    "plasma noise",
+    "sine wave pattern",
+    "sparkles",
+    "caustic refraction",
+    "scanlines",
+    "grid lines",
+    "moire"
+   ],
+   "cues": "regular or procedural patterns superimposed on the image",
+   "truth": {},
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "BAPPS, ImageNet-C-bar, Q-Probe; rare in IQA sets"
+  },
+  {
+   "id": "gaussian_blur",
+   "name": "Gaussian blur",
+   "family": "blur",
+   "aliases": [
+    "Gaussian blur",
+    "Gaussian blurring",
+    "gblur",
+    "GB",
+    "blurring via a Gaussian filter",
+    "isotropic blur"
+   ],
+   "cues": "uniform softening of every edge and texture over the whole image, no direction",
+   "truth": {
+    "kadid10k": "1",
+    "tid2013": "8",
+    "csiq": "BLUR",
+    "live_r2": "gblur",
+    "imagenet_c": "gaussian_blur",
+    "dq495k": "Gaussian blur"
+   },
+   "soft": [
+    "spaq:Sharpness",
+    "koniqpp:blur",
+    "seagull3k:blur"
+   ],
+   "synth": "kadis:imblurgauss",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "defocus_blur",
+   "name": "defocus (lens) blur",
+   "family": "blur",
+   "aliases": [
+    "lens blur",
+    "defocus blur",
+    "out of focus",
+    "out-of-focus",
+    "out-of-focus blur",
+    "misfocus",
+    "near focus",
+    "far focus",
+    "soft focus",
+    "focus error",
+    "autofocus error",
+    "shallow depth of field blur"
+   ],
+   "cues": "disc-shaped softening with bright highlights spreading into circles; the focal plane may be elsewhere in the frame",
+   "truth": {
+    "kadid10k": "2",
+    "imagenet_c": "defocus_blur",
+    "dq495k": "Lens blur"
+   },
+   "soft": [
+    "spaq:Sharpness",
+    "koniqpp:blur",
+    "seagull3k:blur",
+    "vida_ugc:Out of focus blur",
+    "clive:Blurry"
+   ],
+   "synth": "kadis:imblurlens",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "motion_blur",
+   "name": "motion blur",
+   "family": "blur",
+   "aliases": [
+    "motion blur",
+    "motion-induced blur",
+    "camera shake",
+    "handshake",
+    "shake",
+    "smear",
+    "streaking",
+    "MB",
+    "stabilization",
+    "object motion blur"
+   ],
+   "cues": "directional streaking of edges and highlights along one axis; subject or whole frame smeared",
+   "truth": {
+    "kadid10k": "3",
+    "imagenet_c": "motion_blur",
+    "dq495k": "Motion blur"
+   },
+   "soft": [
+    "spaq:Sharpness",
+    "koniqpp:blur",
+    "vida_ugc:Motion blur",
+    "clive:Blurry"
+   ],
+   "synth": "kadis:imblurmotion",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "zoom_blur",
+   "name": "zoom blur",
+   "family": "blur",
+   "aliases": [
+    "zoom blur",
+    "radial blur"
+   ],
+   "cues": "radial streaks from the centre outwards, sharp at the centre",
+   "truth": {
+    "imagenet_c": "zoom_blur",
+    "dq495k": "Zoom blur"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "glass_blur",
+   "name": "glass blur",
+   "family": "blur",
+   "aliases": [
+    "glass blur",
+    "frosted glass"
+   ],
+   "cues": "locally scrambled pixels, like viewing through frosted glass",
+   "truth": {
+    "imagenet_c": "glass_blur",
+    "dq495k": "Glass blur"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "jitter",
+   "name": "pixel jitter",
+   "family": "blur",
+   "aliases": [
+    "jitter",
+    "jitter blur",
+    "pixel jitter",
+    "jittered"
+   ],
+   "cues": "edges look doubled or torn by small random pixel displacements; fine texture turns ragged",
+   "truth": {
+    "kadid10k": "19",
+    "dq495k": "Jitter blur"
+   },
+   "soft": [
+    "qground:jitter"
+   ],
+   "synth": "kadis:imjitter",
+   "directional": false,
+   "note": "KADID files it under spatial"
+  },
+  {
+   "id": "smoothing_filter",
+   "name": "edge-preserving or mean smoothing",
+   "family": "blur",
+   "aliases": [
+    "bilateral filter",
+    "bilateral filtering",
+    "mean filtering",
+    "mean filter",
+    "median filter",
+    "box blur",
+    "surface blur"
+   ],
+   "cues": "textures wiped flat while strong edges stay sharp; a painted or plastic look",
+   "truth": {},
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "BAPPS, PIPAL"
+  },
+  {
+   "id": "downsampling_reconstruction",
+   "name": "downsampling and reconstruction",
+   "family": "blur",
+   "aliases": [
+    "sparse sampling and reconstruction",
+    "down-sampling blur",
+    "downsampling",
+    "interpolation method",
+    "interpolation",
+    "upscaled",
+    "low resolution",
+    "upsampling",
+    "bicubic upscaling",
+    "resolution loss"
+   ],
+   "cues": "soft, slightly blocky or staircase edges from an image that was shrunk and enlarged again",
+   "truth": {
+    "tid2013": "24",
+    "pipal": "SR: interpolation"
+   },
+   "soft": [
+    "vida_ugc:Low clarity"
+   ],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "denoising_oversmoothing",
+   "name": "denoising over-smoothing",
+   "family": "blur",
+   "aliases": [
+    "image denoising",
+    "denoise",
+    "denoising",
+    "over-smoothing",
+    "oversmoothed",
+    "texture loss",
+    "waxy",
+    "plastic skin"
+   ],
+   "cues": "fine texture and grain removed together, leaving smooth patches and faint residual blotches",
+   "truth": {
+    "kadid10k": "15",
+    "tid2013": "9",
+    "pipal": "denoising"
+   },
+   "soft": [],
+   "synth": "kadis:imdenoise (needs a denoiser)",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "jpeg",
+   "name": "JPEG compression",
+   "family": "compression",
+   "aliases": [
+    "JPEG",
+    "JPEG compression",
+    "baseline JPEG",
+    "jpeg blocking",
+    "blocking artifacts",
+    "blocking",
+    "blockiness",
+    "8x8 blocks",
+    "macroblocking",
+    "compression artifact",
+    "compression errors",
+    "mosquito noise",
+    "ringing around edges"
+   ],
+   "cues": "8x8 block edges in smooth gradients, ringing and mosquito noise around sharp edges, colour bleeding on red and blue detail",
+   "truth": {
+    "kadid10k": "10",
+    "tid2013": "10",
+    "csiq": "JPEG",
+    "live_r2": "jpeg",
+    "imagenet_c": "jpeg_compression",
+    "dq495k": "JPEG"
+   },
+   "soft": [
+    "koniqpp:artifacts",
+    "seagull3k:compression",
+    "vida_ugc:Blocking artifacts",
+    "clive:compression errors"
+   ],
+   "synth": "kadis:imcompressjpeg",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "jpeg2000",
+   "name": "JPEG 2000 compression",
+   "family": "compression",
+   "aliases": [
+    "JPEG2000",
+    "JPEG 2000",
+    "jp2k",
+    "J2K",
+    "wavelet compression",
+    "wavelet ringing"
+   ],
+   "cues": "smeared, washed-out fine texture and soft ringing halos along edges, no block grid",
+   "truth": {
+    "kadid10k": "9",
+    "tid2013": "11",
+    "csiq": "jpeg2000",
+    "live_r2": "jp2k",
+    "dq495k": "JPEG 2000"
+   },
+   "soft": [
+    "vida_ugc:Edge ringing effect"
+   ],
+   "synth": "kadis:imcompressjp2k (needs openjpeg)",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "modern_codec",
+   "name": "modern codec intra coding",
+   "family": "compression",
+   "aliases": [
+    "HEVC",
+    "H.265",
+    "H.264",
+    "AVC",
+    "VP9",
+    "AV1",
+    "VVC intra",
+    "BPG",
+    "JPEG XL",
+    "AVIF",
+    "HEIC",
+    "WebP",
+    "JPEG-XT",
+    "JPEG XT",
+    "video codec",
+    "transcoding"
+   ],
+   "cues": "softening and banding in gradients, blurred texture, occasional block-edge seams larger than 8 px",
+   "truth": {},
+   "soft": [],
+   "synth": "python (PIL WebP / AVIF plugins, ffmpeg for HEVC)",
+   "directional": false,
+   "note": "CID22, JPEG AIC-3, CCT, CVIQ, NITS-IQA, KonJND-1k"
+  },
+  {
+   "id": "learned_codec",
+   "name": "learned (neural) codec",
+   "family": "compression",
+   "aliases": [
+    "JPEG AI",
+    "learned codec",
+    "neural codec",
+    "GAN-based compression",
+    "learned image compression"
+   ],
+   "cues": "plausible but synthesised texture, slightly painted look, loss of small text and fine repetitive patterns",
+   "truth": {
+    "pipal": "NTIRE 2022 GAN-based compression"
+   },
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "EPFL JPEG AI set, AIC-3 2025, NTIRE 2022 PIPAL extension"
+  },
+  {
+   "id": "color_quantization_dither",
+   "name": "colour quantization (palette reduction)",
+   "family": "compression",
+   "aliases": [
+    "color quantization",
+    "colour quantization",
+    "image color quantization with dither",
+    "CQD",
+    "palette reduction",
+    "dithering",
+    "dithered",
+    "color quantization using histogram equalization",
+    "color quantization using histogram median",
+    "color quantization using OTSU method",
+    "indexed colour"
+   ],
+   "cues": "flat colour patches or visible dither speckle instead of smooth gradients; few distinct colours",
+   "truth": {
+    "kadid10k": "6",
+    "tid2013": "22",
+    "dq495k": "Color quantization using OTSU method"
+   },
+   "soft": [],
+   "synth": "kadis:imcolorquantize",
+   "directional": false,
+   "note": "KADID files it under colour, DQ-495K under quantize"
+  },
+  {
+   "id": "quantization_posterization",
+   "name": "grey-level quantization (posterization, banding)",
+   "family": "compression",
+   "aliases": [
+    "quantization",
+    "quantization noise",
+    "posterization",
+    "posterize",
+    "banding",
+    "contouring",
+    "false contours",
+    "bit-depth reduction"
+   ],
+   "cues": "smooth gradients broken into visible steps or bands; flat terraces in sky and skin",
+   "truth": {
+    "kadid10k": "22",
+    "tid2013": "7"
+   },
+   "soft": [],
+   "synth": "kadis:imnoisequantize",
+   "directional": false,
+   "note": "KADID files #22 under spatial, TID #7 under noise"
+  },
+  {
+   "id": "compression_of_noisy_image",
+   "name": "lossy compression of a noisy image",
+   "family": "compression",
+   "aliases": [
+    "lossy compression of noisy images",
+    "compressed noise"
+   ],
+   "cues": "noise turned into blotchy block-shaped patches by the codec",
+   "truth": {
+    "tid2013": "21"
+   },
+   "soft": [],
+   "synth": "python (noise then JPEG)",
+   "directional": false,
+   "note": "TID2013 only; a two-stage mixture"
+  },
+  {
+   "id": "screen_content_codec",
+   "name": "screen-content coding",
+   "family": "compression",
+   "aliases": [
+    "HEVC-SCC",
+    "screen content compression",
+    "layer-segmentation-based compression",
+    "LSC"
+   ],
+   "cues": "smearing of text strokes and thin lines, colour bleeding on sharp graphics",
+   "truth": {},
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "SIQAD, SCID, CCT; out of photographic scope"
+  },
+  {
+   "id": "channel_bit_errors",
+   "name": "transmission (channel) errors",
+   "family": "transmission",
+   "aliases": [
+    "fast fading",
+    "fastfading",
+    "fast-fading channel errors",
+    "JPEG transmission errors",
+    "JPEG2000 transmission errors",
+    "transmission error",
+    "transmission errors",
+    "bit errors",
+    "packet loss",
+    "wireless channel",
+    "Rayleigh channel",
+    "transmission glitch",
+    "corrupted blocks"
+   ],
+   "cues": "localised smeared or shifted blocks, missing stripes, wrong-coloured tiles where the bitstream was damaged",
+   "truth": {
+    "tid2013": "12/13",
+    "live_r2": "fastfading"
+   },
+   "soft": [],
+   "synth": "python:hard",
+   "directional": false,
+   "note": "also WIQ, MCL-3D, ESPL; Q-Bench 'transmission error'"
+  },
+  {
+   "id": "local_block_distortion",
+   "name": "local block-wise distortion",
+   "family": "transmission",
+   "aliases": [
+    "local block-wise distortions",
+    "local block-wise distortions of different intensity",
+    "color block",
+    "color blocks",
+    "colour block",
+    "colour blocks",
+    "block intensity shift",
+    "misplaced blocks",
+    "solid blocks"
+   ],
+   "cues": "a few flat, wrongly coloured or mis-intensity rectangles pasted over the picture",
+   "truth": {
+    "kadid10k": "23",
+    "tid2013": "15"
+   },
+   "soft": [],
+   "synth": "kadis:imcolorblock",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "non_eccentricity_patch",
+   "name": "non-eccentricity patch displacement",
+   "family": "transmission",
+   "aliases": [
+    "non-eccentricity patch",
+    "non eccentricity pattern noise",
+    "non-eccentricity",
+    "patch displacement",
+    "displaced patches",
+    "shuffled patches"
+   ],
+   "cues": "small patches copied to nearby positions, so textures repeat and edges break in places",
+   "truth": {
+    "kadid10k": "20",
+    "tid2013": "14"
+   },
+   "soft": [],
+   "synth": "kadis:imnoneccentricity",
+   "directional": false,
+   "note": "also PieAPP"
+  },
+  {
+   "id": "ghosting",
+   "name": "ghosting / double image",
+   "family": "transmission",
+   "aliases": [
+    "ghosting",
+    "double image",
+    "ghost image",
+    "misregistration",
+    "echo"
+   ],
+   "cues": "a faint shifted copy of edges and objects",
+   "truth": {},
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "BAPPS; multi-exposure fusion ghosting in HDR sets"
+  },
+  {
+   "id": "stitching_projection",
+   "name": "stitching and projection artefacts",
+   "family": "transmission",
+   "aliases": [
+    "stitching",
+    "stitching seam",
+    "projection distortion",
+    "brightness discontinuities",
+    "seam"
+   ],
+   "cues": "visible seams, misaligned edges or brightness steps between stitched views",
+   "truth": {},
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "360-degree sets (ISIQA, CROSS, JUFE, IQA-ODI); out of scope"
+  },
+  {
+   "id": "rendering_artifacts",
+   "name": "rendering artefacts",
+   "family": "transmission",
+   "aliases": [
+    "rendering distortion",
+    "DIBR",
+    "hole filling",
+    "floaters",
+    "novel view synthesis artifacts",
+    "avatar encoding artifacts",
+    "disparity error"
+   ],
+   "cues": "holes, smeared background behind objects, floating blobs, warped geometry from a renderer",
+   "truth": {},
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "MCL-3D, NVS-NAR-IQA, LIVE-Meta avatar; out of scope"
+  },
+  {
+   "id": "saturation_change",
+   "name": "colour saturation change",
+   "family": "color",
+   "aliases": [
+    "color saturation",
+    "colour saturation",
+    "change of color saturation",
+    "color saturation 1",
+    "color saturation 2",
+    "saturation",
+    "saturate",
+    "saturated",
+    "oversaturated",
+    "over-saturated",
+    "undersaturated",
+    "under-saturated",
+    "desaturated",
+    "desaturate",
+    "CSC",
+    "colorfulness",
+    "colourfulness",
+    "color vividity",
+    "vivid",
+    "washed-out colours",
+    "muted colours",
+    "color removal",
+    "greyscale",
+    "grayscale"
+   ],
+   "cues": "colours too vivid (neon skin, bleeding reds) or too weak (greyish, muted) relative to a natural look",
+   "truth": {
+    "kadid10k": "7/8",
+    "tid2013": "18",
+    "imagenet_c": "saturate",
+    "dq495k": "Saturate tuning in HSV space"
+   },
+   "soft": [
+    "spaq:Colorfulness",
+    "koniqpp:colors",
+    "seagull3k:colorfulness"
+   ],
+   "synth": "kadis:imcolorsaturate",
+   "directional": true,
+   "note": ""
+  },
+  {
+   "id": "color_shift_cast",
+   "name": "colour shift / cast",
+   "family": "color",
+   "aliases": [
+    "color shift",
+    "colour shift",
+    "color cast",
+    "colour cast",
+    "tint",
+    "white balance error",
+    "wrong white balance",
+    "color temperature",
+    "yellow cast",
+    "blue cast",
+    "green cast",
+    "magenta cast",
+    "hue shift"
+   ],
+   "cues": "a uniform tint over the whole picture: whites and greys lean towards one hue",
+   "truth": {
+    "kadid10k": "5"
+   },
+   "soft": [
+    "koniqpp:colors"
+   ],
+   "synth": "kadis:imcolorshift",
+   "directional": false,
+   "note": "BAPPS color shift; RealUWIQ color cast"
+  },
+  {
+   "id": "chromatic_aberration",
+   "name": "chromatic aberration / colour fringing",
+   "family": "color",
+   "aliases": [
+    "chromatic aberration",
+    "chromatic aberrations",
+    "color fringing",
+    "colour fringing",
+    "purple fringing",
+    "lateral chromatic aberration",
+    "colour fringes"
+   ],
+   "cues": "coloured (purple, green, red-cyan) fringes along high-contrast edges, stronger towards the frame corners",
+   "truth": {
+    "tid2013": "23"
+   },
+   "soft": [
+    "koniqpp:colors"
+   ],
+   "synth": "python",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "color_diffusion",
+   "name": "colour diffusion",
+   "family": "color",
+   "aliases": [
+    "color diffusion",
+    "colour diffusion",
+    "chroma blur",
+    "chroma bleeding",
+    "colour bleeding",
+    "color bleeding"
+   ],
+   "cues": "colour spreads past the edges of objects while luminance edges stay sharp",
+   "truth": {
+    "kadid10k": "4"
+   },
+   "soft": [],
+   "synth": "kadis:imcolordiffuse",
+   "directional": false,
+   "note": "KADID only"
+  },
+  {
+   "id": "gamut_mapping",
+   "name": "gamut mapping",
+   "family": "color",
+   "aliases": [
+    "gamut mapping",
+    "gamut clipping",
+    "out-of-gamut"
+   ],
+   "cues": "saturated colours clipped or compressed, hue shifts in the most vivid regions",
+   "truth": {},
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "CID:IQ only"
+  },
+  {
+   "id": "overexposure_brighten",
+   "name": "over-exposure / brightening",
+   "family": "tone",
+   "aliases": [
+    "brighten",
+    "brightening",
+    "overexposed",
+    "over-exposed",
+    "overexposure",
+    "over-exposure",
+    "over exposure",
+    "blown highlights",
+    "clipped highlights",
+    "too bright",
+    "brightness shift",
+    "brightness shift in HSV space",
+    "brightness shift in RGB space",
+    "gamma brightness tuning",
+    "flash",
+    "washed out",
+    "high key"
+   ],
+   "cues": "whites with no detail, pale skin and sky, lifted shadows; the histogram piles up at the right",
+   "truth": {
+    "kadid10k": "16",
+    "imagenet_c": "brightness",
+    "dq495k": "Brighten"
+   },
+   "soft": [
+    "spaq:Brightness",
+    "seagull3k:exposure",
+    "clive:Overexposed",
+    "vida_ugc:Overexposure",
+    "qground:overexposure"
+   ],
+   "synth": "kadis:imbrighten",
+   "directional": true,
+   "note": ""
+  },
+  {
+   "id": "underexposure_darken",
+   "name": "under-exposure / darkening",
+   "family": "tone",
+   "aliases": [
+    "darken",
+    "darkening",
+    "underexposed",
+    "under-exposed",
+    "underexposure",
+    "under-exposure",
+    "under exposure",
+    "too dark",
+    "low light",
+    "low-light",
+    "dim",
+    "crushed shadows",
+    "blocked shadows",
+    "poor lighting",
+    "night",
+    "shadow"
+   ],
+   "cues": "blacks with no detail, dark muddy midtones, colours drained; the histogram piles up at the left",
+   "truth": {
+    "kadid10k": "17",
+    "dq495k": "Darken"
+   },
+   "soft": [
+    "spaq:Brightness",
+    "seagull3k:exposure",
+    "clive:Underexposed",
+    "vida_ugc:Underexposure",
+    "qground:low light"
+   ],
+   "synth": "kadis:imdarken",
+   "directional": true,
+   "note": ""
+  },
+  {
+   "id": "mean_shift",
+   "name": "mean (intensity) shift",
+   "family": "tone",
+   "aliases": [
+    "mean shift",
+    "mean shift (intensity shift)",
+    "intensity shift",
+    "lightness shift",
+    "mean shifting",
+    "offset"
+   ],
+   "cues": "the whole image lifted or lowered in brightness without clipping; blacks become grey or whites become grey",
+   "truth": {
+    "kadid10k": "18",
+    "tid2013": "16"
+   },
+   "soft": [],
+   "synth": "kadis:immeanshift",
+   "directional": false,
+   "note": "BAPPS lightness shift; CCID2014"
+  },
+  {
+   "id": "contrast_change",
+   "name": "contrast change",
+   "family": "tone",
+   "aliases": [
+    "contrast change",
+    "contrast",
+    "global contrast decrements",
+    "low contrast",
+    "high contrast",
+    "contrast strengthen",
+    "contrast weaken",
+    "contrast tuning by scaling",
+    "contrast tuning by stretching",
+    "CC",
+    "flat",
+    "washed-out",
+    "harsh contrast",
+    "gamma transfer",
+    "tone curve",
+    "s-curve",
+    "dynamic range compression"
+   ],
+   "cues": "tones squeezed towards grey (flat, hazy look) or stretched apart (harsh, clipped look)",
+   "truth": {
+    "kadid10k": "25",
+    "tid2013": "17",
+    "csiq": "contrast",
+    "imagenet_c": "contrast",
+    "dq495k": "Contrast tuning by scaling"
+   },
+   "soft": [
+    "spaq:Contrast",
+    "koniqpp:contrast",
+    "seagull3k:contrast"
+   ],
+   "synth": "kadis:imcontrastc",
+   "directional": true,
+   "note": "CCID2014 curve families, CUID, SIQAD/SCID CC"
+  },
+  {
+   "id": "oversharpening",
+   "name": "over-sharpening",
+   "family": "tone",
+   "aliases": [
+    "high sharpen",
+    "over-sharpen",
+    "oversharpen",
+    "over-sharpened",
+    "oversharpened",
+    "sharpening halos",
+    "unsharp mask",
+    "edge halos",
+    "sharpening artifacts",
+    "overshoot"
+   ],
+   "cues": "bright and dark halos hugging every edge, crunchy exaggerated texture, amplified noise",
+   "truth": {
+    "kadid10k": "24",
+    "dq495k": "Over-sharpen"
+   },
+   "soft": [
+    "koniqpp:contrast"
+   ],
+   "synth": "kadis:imsharpenHi",
+   "directional": false,
+   "note": "DRIQ 'sharpness'; KonIQ++ files sharpness under contrast"
+  },
+  {
+   "id": "uneven_illumination",
+   "name": "uneven illumination",
+   "family": "tone",
+   "aliases": [
+    "uneven illumination",
+    "uneven lighting",
+    "vignetting",
+    "vignette",
+    "lens flare",
+    "flare",
+    "glare",
+    "harsh lighting",
+    "backlit",
+    "backlighting",
+    "multi-illumination",
+    "hot spot",
+    "light fall-off"
+   ],
+   "cues": "one part of the frame much brighter or darker than the rest, dark corners, veiling glare or flare blobs",
+   "truth": {},
+   "soft": [],
+   "synth": "python (vignetting, flare)",
+   "directional": false,
+   "note": "authentic prose only: RealUWIQ, Q-Ponder, 3DCC flash / shadow; JUFE brightness discontinuities"
+  },
+  {
+   "id": "tone_mapping",
+   "name": "tone mapping / HDR processing",
+   "family": "tone",
+   "aliases": [
+    "tone mapping",
+    "tone-mapped",
+    "TMO",
+    "HDR look",
+    "multi-exposure fusion",
+    "MEF",
+    "halo artifacts",
+    "local tone mapping"
+   ],
+   "cues": "flattened global contrast with exaggerated local detail, halos around skylines, unnatural greyish highlights",
+   "truth": {},
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "TMID, ESPL-LIVE HDR, LIVE-TMHDR; HDR only"
+  },
+  {
+   "id": "pixelation",
+   "name": "pixelation",
+   "family": "spatial",
+   "aliases": [
+    "pixelate",
+    "pixelation",
+    "pixelated",
+    "mosaic",
+    "pixelate mosaic",
+    "blocky upscaling",
+    "big pixels"
+   ],
+   "cues": "the image is made of visibly enlarged square pixels; edges become staircases",
+   "truth": {
+    "kadid10k": "21",
+    "imagenet_c": "pixelate",
+    "dq495k": "Pixelate"
+   },
+   "soft": [],
+   "synth": "kadis:impixelate",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "aliasing_jaggies",
+   "name": "aliasing / jagged edges",
+   "family": "spatial",
+   "aliases": [
+    "aliasing",
+    "edge aliasing",
+    "edge aliasing effect",
+    "jaggies",
+    "jagged edges",
+    "staircase edges",
+    "stair-stepping",
+    "interlacing",
+    "combing",
+    "nearest-neighbour interpolation"
+   ],
+   "cues": "diagonal edges and thin lines broken into steps; fine patterns show moire",
+   "truth": {},
+   "soft": [
+    "vida_ugc:Edge aliasing effect"
+   ],
+   "synth": "python",
+   "directional": false,
+   "note": "ESPL interpolation, LIVE Livestream aliasing / interlacing, SR jaggies"
+  },
+  {
+   "id": "geometric_warp",
+   "name": "geometric warp",
+   "family": "spatial",
+   "aliases": [
+    "shifting",
+    "translation",
+    "affine warp",
+    "homography",
+    "linear warping",
+    "cubic warping",
+    "spatial warping",
+    "elastic transform",
+    "elastic",
+    "rotation",
+    "rotate",
+    "tilt",
+    "scale",
+    "shear",
+    "lens distortion",
+    "barrel distortion",
+    "pincushion",
+    "slant-line distortion",
+    "skew"
+   ],
+   "cues": "straight lines bowed or tilted, content shifted or stretched relative to where it should be",
+   "truth": {
+    "imagenet_c": "elastic_transform"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "BAPPS, PIPAL spatial warping, ImageNet-P, DistortBench rotation, Colourlab geometric set"
+  },
+  {
+   "id": "occlusion",
+   "name": "occlusion",
+   "family": "spatial",
+   "aliases": [
+    "occlusion",
+    "occluded",
+    "obstruction",
+    "finger over lens",
+    "blocked view"
+   ],
+   "cues": "part of the subject hidden by an object, a finger or a shadow",
+   "truth": {},
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "3DCC; GFIQA prose"
+  },
+  {
+   "id": "haze_fog",
+   "name": "haze / fog",
+   "family": "environment",
+   "aliases": [
+    "haze",
+    "hazy",
+    "fog",
+    "foggy",
+    "fog 3D",
+    "atmospheric haze",
+    "smog",
+    "mist",
+    "residual haze",
+    "veiling"
+   ],
+   "cues": "low contrast and whitish veil that grows with distance; far objects fade to grey",
+   "truth": {
+    "imagenet_c": "fog"
+   },
+   "soft": [],
+   "synth": "python (scattering model)",
+   "directional": false,
+   "note": "DHQ real haze, SHRQ synthetic, Q-Debias fog"
+  },
+  {
+   "id": "weather_particles",
+   "name": "rain, snow, frost, spatter",
+   "family": "environment",
+   "aliases": [
+    "snow",
+    "frost",
+    "spatter",
+    "rain",
+    "rain streaks",
+    "raindrops",
+    "water drops",
+    "droplets on lens",
+    "dirt on lens"
+   ],
+   "cues": "streaks or flakes over the scene, drops or smudges on the lens, frost patterns",
+   "truth": {
+    "imagenet_c": "snow/frost/spatter"
+   },
+   "soft": [],
+   "synth": "python",
+   "directional": false,
+   "note": "IVIPC-DQA authentic rain; none of the classic IQA sets"
+  },
+  {
+   "id": "super_resolution_artifacts",
+   "name": "super-resolution artefacts",
+   "family": "processing",
+   "aliases": [
+    "super-resolution",
+    "super resolution",
+    "SR artifacts",
+    "SR with kernel mismatch",
+    "PSNR-oriented SR",
+    "traditional SR",
+    "upscaling artifacts",
+    "upscaler",
+    "enhanced resolution"
+   ],
+   "cues": "over-smooth or over-sharp recovered detail, ringing along edges, repeated or invented texture, jagged diagonals",
+   "truth": {
+    "pipal": "SR sub-types"
+   },
+   "soft": [
+    "koniqpp:artifacts"
+   ],
+   "synth": "no",
+   "directional": false,
+   "note": "PIPAL, QADS, Ma17, RealSRQ, ISRGen-QA, BAPPS"
+  },
+  {
+   "id": "restoration_artifacts",
+   "name": "restoration artefacts",
+   "family": "processing",
+   "aliases": [
+    "deblurring artifacts",
+    "deblurred",
+    "dehazing",
+    "dehazed",
+    "over-enhancement",
+    "deraining",
+    "de-rained",
+    "residual rain",
+    "low-light enhancement",
+    "enhanced",
+    "noise amplification",
+    "frame interpolation",
+    "colorization",
+    "inpainting",
+    "reconstruction artifacts",
+    "mixture restoration"
+   ],
+   "cues": "residue of the original degradation plus new problems: ringing, halos, amplified noise, colour shifts, smeared structure",
+   "truth": {
+    "pipal": "mixture restoration"
+   },
+   "soft": [],
+   "synth": "no",
+   "directional": false,
+   "note": "BAPPS real-algorithm split, PieAPP, DHQ/SHRQ, IVIPC-DQA, LIEQ/DSLR/MLE"
+  },
+  {
+   "id": "retouching_filter",
+   "name": "retouching / filter",
+   "family": "processing",
+   "aliases": [
+    "retouching",
+    "retouched",
+    "filter",
+    "filters",
+    "instagram filter",
+    "beautification",
+    "beauty filter",
+    "skin smoothing",
+    "HDR effect",
+    "surreal",
+    "grunge",
+    "over-processed",
+    "heavily edited",
+    "stylized"
+   ],
+   "cues": "deliberate global edits: boosted saturation or contrast, smoothed skin, colour grading, faux-HDR look",
+   "truth": {},
+   "soft": [],
+   "synth": "python (recipes)",
+   "directional": false,
+   "note": "DRIQ, LIVE-ShareChat filters, ESPL-LIVE HDR post-processing; often intentional, see intentional_effect"
+  },
+  {
+   "id": "generative_structure_artifacts",
+   "name": "generative structure artefacts",
+   "family": "generative",
+   "aliases": [
+    "AI artifacts",
+    "distorted hands",
+    "extra fingers",
+    "multi-finger",
+    "missing limbs",
+    "excess limbs",
+    "extra limbs",
+    "distorted faces",
+    "distorted bodies",
+    "merged faces",
+    "nonsensical text",
+    "garbled text",
+    "unreal structures",
+    "unrealistic structures",
+    "unreasonable combinations",
+    "confusing geometry",
+    "impossible geometry",
+    "implausible",
+    "nonsensical representations",
+    "deepfake look",
+    "unnatural proportions"
+   ],
+   "cues": "anatomy, text or objects that are physically impossible or incoherent even though the pixels look clean",
+   "truth": {},
+   "soft": [
+    "agiqa3k:perception MOS",
+    "richhf18k:artifact heatmap",
+    "evalmuse40k:structure labels"
+   ],
+   "synth": "no",
+   "directional": false,
+   "note": "AGIQA-3K, AIGCIQA2023, PKU-I2IQA, AIGIQA-20K, AGIN rationality factors, A-Bench, RichHF-18K, EvalMuse-40K"
+  },
+  {
+   "id": "generative_texture_artifacts",
+   "name": "generative texture artefacts",
+   "family": "generative",
+   "aliases": [
+    "GAN artifacts",
+    "GAN-based",
+    "texture hallucination",
+    "hallucinated texture",
+    "fake detail",
+    "fake texture",
+    "checkerboard pattern",
+    "unnatural textures",
+    "irregular textures",
+    "generative blur",
+    "low completion",
+    "plastic look",
+    "painterly",
+    "oil-painting look",
+    "synthetic texture"
+   ],
+   "cues": "texture that is sharp but wrong: repeating patterns, fabric-like skin, invented fine detail, painterly smoothing",
+   "truth": {
+    "pipal": "GAN-based SR / restoration"
+   },
+   "soft": [
+    "agiqa3k:perception MOS"
+   ],
+   "synth": "no",
+   "directional": false,
+   "note": "PIPAL 19 GAN algorithms + NTIRE 2022, BAPPS CNN autoencoders, ISRGen-QA diffusion / flow SR, A-Bench generative blur"
+  },
+  {
+   "id": "none",
+   "name": "no distortion",
+   "family": "null",
+   "aliases": [
+    "no distortion",
+    "no apparent distortion",
+    "pristine",
+    "clean",
+    "undistorted",
+    "null",
+    "no visible defects",
+    "artifact-free",
+    "nothing wrong",
+    "no visible distortion",
+    "free of distortion"
+   ],
+   "cues": "nothing to fix: detail, tone, colour and sharpness all consistent with a well-made photograph",
+   "truth": {
+    "kadid10k": "reference images",
+    "kadis700k": "pristine",
+    "koniqpp": "all vote shares < 0.1"
+   },
+   "soft": [],
+   "synth": "n/a",
+   "directional": false,
+   "note": ""
+  },
+  {
+   "id": "intentional_effect",
+   "name": "intentional effect",
+   "family": "null",
+   "aliases": [
+    "bokeh",
+    "shallow depth of field",
+    "film grain look",
+    "black and white",
+    "monochrome",
+    "long exposure",
+    "light trails",
+    "silhouette",
+    "high-key",
+    "low-key",
+    "vintage look",
+    "soft-focus portrait",
+    "panning shot",
+    "selective focus",
+    "artistic blur",
+    "motion blur as effect",
+    "vignette as style"
+   ],
+   "cues": "something that resembles a distortion but is a deliberate photographic or stylistic choice; the rationale should say so and not penalise it",
+   "truth": {},
+   "soft": [],
+   "synth": "n/a",
+   "directional": false,
+   "note": "PaQ-2-PiQ flags bokeh and film grain as intentional; LIVE-ShareChat filters; no dataset labels this today"
+  }
+ ],
+ "sources": {
+  "kadid10k": {
+   "name": "KADID-10k",
+   "on_disk": true,
+   "label": "exact type + level (25 x 5)",
+   "n": 10125
+  },
+  "kadis700k": {
+   "name": "KADIS-700k",
+   "on_disk": "pristine only (140,000 refs + MATLAB operators)",
+   "label": "exact by construction",
+   "n": 0
+  },
+  "tid2013": {
+   "name": "TID2013",
+   "on_disk": false,
+   "label": "exact type + level (24 x 5)",
+   "n": 3000,
+   "get": "ponomarenko.info, ~900 MB"
+  },
+  "csiq": {
+   "name": "CSIQ",
+   "on_disk": true,
+   "label": "exact type + level (6 x 4-5)",
+   "n": 866
+  },
+  "live_r2": {
+   "name": "LIVE IQA release 2",
+   "on_disk": true,
+   "label": "exact type, graded (5)",
+   "n": 779
+  },
+  "live_md": {
+   "name": "LIVE Multiply Distorted",
+   "on_disk": false,
+   "label": "exact ordered pair (blur->JPEG, blur->noise)",
+   "n": 405,
+   "get": "live.ece.utexas.edu"
+  },
+  "mdid": {
+   "name": "MDID",
+   "on_disk": false,
+   "label": "exact recipe, 1-4 of 5 types",
+   "n": 1600
+  },
+  "pipal": {
+   "name": "PIPAL",
+   "on_disk": true,
+   "label": "40 sub-types (journal Table 10, see PIPAL_SUBTYPES); val files are A<ref>_10_<code> with 40 distinct codes in 00-74, order against Table 10 unverified",
+   "n": 1000,
+   "note": "val split with Elo MOS"
+  },
+  "imagenet_c": {
+   "name": "ImageNet-C operators",
+   "on_disk": false,
+   "label": "exact by construction (15+4 x 5)",
+   "n": 0,
+   "get": "pip imagecorruptions / hendrycks code"
+  },
+  "dq495k": {
+   "name": "DQ-495K (DepictQA-Wild)",
+   "on_disk": false,
+   "label": "exact 35 sub-types x 5, <=2 mixed",
+   "n": 495253,
+   "get": "HF zhiyuanyou/DataDepictQA"
+  },
+  "koniq10k": {
+   "name": "KonIQ-10k",
+   "on_disk": true,
+   "label": "MOS only",
+   "n": 10073
+  },
+  "koniqpp": {
+   "name": "KonIQ++",
+   "on_disk": true,
+   "label": "soft vote shares: blur / artifacts / colors / contrast / other",
+   "n": 10073
+  },
+  "spaq": {
+   "name": "SPAQ",
+   "on_disk": true,
+   "label": "MOS + brightness, colorfulness, contrast, noisiness, sharpness (0-100)",
+   "n": 11125
+  },
+  "clive": {
+   "name": "LIVE Challenge",
+   "on_disk": true,
+   "label": "MOS only (dominant-distortion vote not released)",
+   "n": 1162
+  },
+  "flive": {
+   "name": "FLIVE / PaQ-2-PiQ",
+   "on_disk": true,
+   "label": "MOS only, picture + patch",
+   "n": 39810
+  },
+  "seagull3k": {
+   "name": "SEAGULL-3k",
+   "on_disk": false,
+   "label": "per-ROI severity 0-5 for exposure, noise, blur, contrast, colorfulness, compression",
+   "n": 968,
+   "get": "github chencn2020/Seagull"
+  },
+  "vida_ugc": {
+   "name": "ViDA-UGC",
+   "on_disk": false,
+   "label": "human boxes, 10 UGC types",
+   "n": 11534,
+   "get": "project page"
+  },
+  "agiqa3k": {
+   "name": "AGIQA-3K",
+   "on_disk": true,
+   "label": "perception + alignment MOS",
+   "n": 2982
+  },
+  "richhf18k": {
+   "name": "RichHF-18K",
+   "on_disk": false,
+   "label": "artifact heatmaps + 7 clauses",
+   "n": 18000
+  },
+  "evalmuse40k": {
+   "name": "EvalMuse-40K",
+   "on_disk": false,
+   "label": "structure-problem labels (face / limb / palm ...)",
+   "n": 40000
+  }
+ },
+ "maps": {
+  "pipal_subtypes": {
+   "1": [
+    "Median filter denoising (of salt-and-pepper noise)",
+    "denoising_oversmoothing"
+   ],
+   "2": [
+    "Linear motion blur",
+    "motion_blur"
+   ],
+   "3": [
+    "JPEG and JPEG 2000",
+    "jpeg"
+   ],
+   "4": [
+    "Color quantization (multithresh)",
+    "color_quantization_dither"
+   ],
+   "5": [
+    "Gaussian noise",
+    "white_gaussian_noise"
+   ],
+   "6": [
+    "Gaussian blur",
+    "gaussian_blur"
+   ],
+   "7": [
+    "Bilateral filtering",
+    "smoothing_filter"
+   ],
+   "8": [
+    "Spatial warping",
+    "geometric_warp"
+   ],
+   "9": [
+    "Comfort noise",
+    "comfort_noise"
+   ],
+   "10": [
+    "Interpolation (bicubic x2, x3)",
+    "downsampling_reconstruction"
+   ],
+   "11": [
+    "A+ SR",
+    "super_resolution_artifacts"
+   ],
+   "12": [
+    "YY SR",
+    "super_resolution_artifacts"
+   ],
+   "13": [
+    "TSG SR",
+    "super_resolution_artifacts"
+   ],
+   "14": [
+    "YWHM SR",
+    "super_resolution_artifacts"
+   ],
+   "15": [
+    "SRCNN",
+    "super_resolution_artifacts"
+   ],
+   "16": [
+    "FSRCNN",
+    "super_resolution_artifacts"
+   ],
+   "17": [
+    "VDSR",
+    "super_resolution_artifacts"
+   ],
+   "18": [
+    "EDSR",
+    "super_resolution_artifacts"
+   ],
+   "19": [
+    "RCAN",
+    "super_resolution_artifacts"
+   ],
+   "20": [
+    "SFTMD, kernel mismatch",
+    "super_resolution_artifacts"
+   ],
+   "21": [
+    "EnhanceNet",
+    "generative_texture_artifacts"
+   ],
+   "22": [
+    "SRGAN",
+    "generative_texture_artifacts"
+   ],
+   "23": [
+    "SFTGAN",
+    "generative_texture_artifacts"
+   ],
+   "24": [
+    "ESRGAN",
+    "generative_texture_artifacts"
+   ],
+   "25": [
+    "BOE",
+    "generative_texture_artifacts"
+   ],
+   "26": [
+    "EPSR",
+    "generative_texture_artifacts"
+   ],
+   "27": [
+    "PESR",
+    "generative_texture_artifacts"
+   ],
+   "28": [
+    "EUSR",
+    "generative_texture_artifacts"
+   ],
+   "29": [
+    "MCML",
+    "generative_texture_artifacts"
+   ],
+   "30": [
+    "RankSRGAN",
+    "generative_texture_artifacts"
+   ],
+   "31": [
+    "DnCNN denoising",
+    "denoising_oversmoothing"
+   ],
+   "32": [
+    "FFDNet denoising",
+    "denoising_oversmoothing"
+   ],
+   "33": [
+    "TWSC denoising",
+    "denoising_oversmoothing"
+   ],
+   "34": [
+    "BM3D denoising",
+    "denoising_oversmoothing"
+   ],
+   "35": [
+    "ARCNN JPEG artifact removal",
+    "restoration_artifacts"
+   ],
+   "36": [
+    "BM3D + EDSR",
+    "restoration_artifacts"
+   ],
+   "37": [
+    "DnCNN + EDSR",
+    "restoration_artifacts"
+   ],
+   "38": [
+    "ARCNN + EDSR",
+    "restoration_artifacts"
+   ],
+   "39": [
+    "noise + EDSR",
+    "restoration_artifacts"
+   ],
+   "40": [
+    "noise + ESRGAN",
+    "generative_texture_artifacts"
+   ]
+  },
+  "kadid10k": {
+   "1": "gaussian_blur",
+   "2": "defocus_blur",
+   "3": "motion_blur",
+   "4": "color_diffusion",
+   "5": "color_shift_cast",
+   "6": "color_quantization_dither",
+   "7": "saturation_change",
+   "8": "saturation_change",
+   "9": "jpeg2000",
+   "10": "jpeg",
+   "11": "white_gaussian_noise",
+   "12": "chroma_noise",
+   "13": "impulse_noise",
+   "14": "multiplicative_speckle_noise",
+   "15": "denoising_oversmoothing",
+   "16": "overexposure_brighten",
+   "17": "underexposure_darken",
+   "18": "mean_shift",
+   "19": "jitter",
+   "20": "non_eccentricity_patch",
+   "21": "pixelation",
+   "22": "quantization_posterization",
+   "23": "local_block_distortion",
+   "24": "oversharpening",
+   "25": "contrast_change"
+  },
+  "tid2013": {
+   "1": "white_gaussian_noise",
+   "2": "chroma_noise",
+   "3": "spatially_correlated_noise",
+   "4": "masked_noise",
+   "5": "high_frequency_noise",
+   "6": "impulse_noise",
+   "7": "quantization_posterization",
+   "8": "gaussian_blur",
+   "9": "denoising_oversmoothing",
+   "10": "jpeg",
+   "11": "jpeg2000",
+   "12": "channel_bit_errors",
+   "13": "channel_bit_errors",
+   "14": "non_eccentricity_patch",
+   "15": "local_block_distortion",
+   "16": "mean_shift",
+   "17": "contrast_change",
+   "18": "saturation_change",
+   "19": "multiplicative_speckle_noise",
+   "20": "comfort_noise",
+   "21": "compression_of_noisy_image",
+   "22": "color_quantization_dither",
+   "23": "chromatic_aberration",
+   "24": "downsampling_reconstruction"
+  },
+  "tid2013_names": {
+   "1": "Additive Gaussian noise",
+   "2": "Additive noise in color components is more intensive than additive noise in the luminance component",
+   "3": "Spatially correlated noise",
+   "4": "Masked noise",
+   "5": "High frequency noise",
+   "6": "Impulse noise",
+   "7": "Quantization noise",
+   "8": "Gaussian blur",
+   "9": "Image denoising",
+   "10": "JPEG compression",
+   "11": "JPEG2000 compression",
+   "12": "JPEG transmission errors",
+   "13": "JPEG2000 transmission errors",
+   "14": "Non eccentricity pattern noise",
+   "15": "Local block-wise distortions of different intensity",
+   "16": "Mean shift (intensity shift)",
+   "17": "Contrast change",
+   "18": "Change of color saturation",
+   "19": "Multiplicative Gaussian noise",
+   "20": "Comfort noise",
+   "21": "Lossy compression of noisy images",
+   "22": "Image color quantization with dither",
+   "23": "Chromatic aberrations",
+   "24": "Sparse sampling and reconstruction"
+  },
+  "csiq": {
+   "AWGN": "white_gaussian_noise",
+   "BLUR": "gaussian_blur",
+   "contrast": "contrast_change",
+   "fnoise": "pink_noise",
+   "JPEG": "jpeg",
+   "jpeg2000": "jpeg2000"
+  },
+  "live_r2": {
+   "jp2k": "jpeg2000",
+   "jpeg": "jpeg",
+   "wn": "white_gaussian_noise",
+   "gblur": "gaussian_blur",
+   "fastfading": "channel_bit_errors"
+  },
+  "live_md_chains": {
+   "part1": [
+    "gaussian_blur",
+    "jpeg"
+   ],
+   "part2": [
+    "gaussian_blur",
+    "white_gaussian_noise"
+   ]
+  },
+  "mdid_recipe": {
+   "acquisition": [
+    "gaussian_blur",
+    "contrast_change"
+   ],
+   "transmission": [
+    "jpeg",
+    "jpeg2000"
+   ],
+   "display": [
+    "white_gaussian_noise"
+   ]
+  },
+  "imagenet_c": {
+   "gaussian_noise": "white_gaussian_noise",
+   "shot_noise": "shot_poisson_noise",
+   "impulse_noise": "impulse_noise",
+   "defocus_blur": "defocus_blur",
+   "glass_blur": "glass_blur",
+   "motion_blur": "motion_blur",
+   "zoom_blur": "zoom_blur",
+   "snow": "weather_particles",
+   "frost": "weather_particles",
+   "fog": "haze_fog",
+   "brightness": "overexposure_brighten",
+   "contrast": "contrast_change",
+   "elastic_transform": "geometric_warp",
+   "pixelate": "pixelation",
+   "jpeg_compression": "jpeg",
+   "speckle_noise": "multiplicative_speckle_noise",
+   "gaussian_blur": "gaussian_blur",
+   "spatter": "weather_particles",
+   "saturate": "saturation_change"
+  },
+  "dq495k": {
+   "Gaussian blur": "gaussian_blur",
+   "Motion blur": "motion_blur",
+   "Glass blur": "glass_blur",
+   "Lens blur": "defocus_blur",
+   "Zoom blur": "zoom_blur",
+   "Jitter blur": "jitter",
+   "Gaussian noise in RGB space": "white_gaussian_noise",
+   "Gaussian noise in YCrCb space": "chroma_noise",
+   "Speckle noise": "multiplicative_speckle_noise",
+   "Spatially correlated noise": "spatially_correlated_noise",
+   "Poisson noise": "shot_poisson_noise",
+   "Impulse noise": "impulse_noise",
+   "JPEG": "jpeg",
+   "JPEG 2000": "jpeg2000",
+   "Brighten": "overexposure_brighten",
+   "Darken": "underexposure_darken",
+   "Contrast Strengthen": "contrast_change",
+   "Contrast Weaken": "contrast_change",
+   "Saturate Strengthen": "saturation_change",
+   "Saturate Weaken": "saturation_change",
+   "Over-sharpen": "oversharpening",
+   "Pixelate": "pixelation",
+   "Quantize": "color_quantization_dither"
+  },
+  "koniqpp": {
+   "blur": [
+    "blur",
+    [
+     "gaussian_blur",
+     "defocus_blur",
+     "motion_blur"
+    ],
+    "any low-pass degradation: lens, motion, Gaussian"
+   ],
+   "artifacts": [
+    null,
+    [
+     "jpeg",
+     "super_resolution_artifacts",
+     "sensor_grain",
+     "white_gaussian_noise"
+    ],
+    "compression and super-resolution artifacts, noise and grain"
+   ],
+   "colors": [
+    "color",
+    [
+     "saturation_change",
+     "color_shift_cast",
+     "chromatic_aberration"
+    ],
+    "over/under-saturation, colour fringing"
+   ],
+   "contrast": [
+    "tone",
+    [
+     "contrast_change",
+     "oversharpening"
+    ],
+    "global or local contrast problems, including sharpness"
+   ],
+   "other": [
+    null,
+    [],
+    "anything else"
+   ]
+  },
+  "spaq": {
+   "Brightness": [
+    "tone",
+    [
+     "overexposure_brighten",
+     "underexposure_darken"
+    ],
+    "low = under-exposed, high = over-exposed"
+   ],
+   "Colorfulness": [
+    "color",
+    [
+     "saturation_change"
+    ],
+    "low = desaturated, high = over-saturated"
+   ],
+   "Contrast": [
+    "tone",
+    [
+     "contrast_change"
+    ],
+    "low = flat, high = harsh"
+   ],
+   "Noisiness": [
+    "noise",
+    [
+     "sensor_grain",
+     "white_gaussian_noise"
+    ],
+    "high = noisy"
+   ],
+   "Sharpness": [
+    "blur",
+    [
+     "defocus_blur",
+     "motion_blur",
+     "gaussian_blur",
+     "downsampling_reconstruction"
+    ],
+    "low = blurred"
+   ]
+  },
+  "seagull3k": {
+   "exposure": [
+    "overexposure_brighten",
+    "underexposure_darken"
+   ],
+   "noise": [
+    "sensor_grain"
+   ],
+   "blur": [
+    "defocus_blur",
+    "motion_blur",
+    "gaussian_blur"
+   ],
+   "contrast": [
+    "contrast_change"
+   ],
+   "colorfulness": [
+    "saturation_change"
+   ],
+   "compression": [
+    "jpeg"
+   ]
+  },
+  "vida_ugc": {
+   "Blocking artifacts": "jpeg",
+   "Edge aliasing effect": "aliasing_jaggies",
+   "Edge ringing effect": "jpeg2000",
+   "noise": "sensor_grain",
+   "Meaningless solid color": null,
+   "Overexposure": "overexposure_brighten",
+   "Underexposure": "underexposure_darken",
+   "Low clarity": "downsampling_reconstruction",
+   "Motion blur": "motion_blur",
+   "Out of focus blur": "defocus_blur"
+  },
+  "qbench": {
+   "lens blur (out-of-focus)": "defocus_blur",
+   "motion blur": "motion_blur",
+   "zoom blur": "zoom_blur",
+   "gaussian blur": "gaussian_blur",
+   "glass blur": "glass_blur",
+   "gaussian noise": "white_gaussian_noise",
+   "speckle noise": "multiplicative_speckle_noise",
+   "pepper noise": "impulse_noise",
+   "compression artifact": "jpeg",
+   "transmission error": "channel_bit_errors",
+   "under-exposure": "underexposure_darken",
+   "over-exposure": "overexposure_brighten"
+  },
+  "clive_vote": {
+   "Blurry": [
+    "defocus_blur",
+    "motion_blur"
+   ],
+   "Grainy": [
+    "sensor_grain"
+   ],
+   "Overexposed": [
+    "overexposure_brighten"
+   ],
+   "Underexposed": [
+    "underexposure_darken"
+   ],
+   "No apparent distortion": [
+    "none"
+   ]
+  }
+ },
+ "severity": {
+  "scales_in_literature": {
+   "KADID-10k / TID2013": "levels 1-5, no words",
+   "DQ-495K, Q-Insight": [
+    "slight",
+    "moderate",
+    "obvious",
+    "serious",
+    "catastrophic"
+   ],
+   "AgenticIQA": [
+    "none",
+    "slight",
+    "moderate",
+    "severe",
+    "extreme"
+   ],
+   "Q-Ponder": [
+    "slight",
+    "moderate",
+    "noticeable",
+    "severe",
+    "extreme"
+   ],
+   "Refine-IQA": [
+    "slight",
+    "just noticeable",
+    "relatively obvious",
+    "severe",
+    "very severe"
+   ],
+   "DistortBench": [
+    "very mild",
+    "mild",
+    "moderate",
+    "strong",
+    "very strong"
+   ],
+   "DepictQA v1": [
+    "undistorted",
+    "mild",
+    "severe"
+   ],
+   "SEAGULL-3k": "numeric 0 (extreme) to 5 (non-existent)",
+   "COT-IQA today (distortions.LEVEL_SEVERITY)": [
+    "slight",
+    "moderate",
+    "moderate",
+    "strong",
+    "severe"
+   ]
+  },
+  "proposed": [
+   "none",
+   "slight",
+   "moderate",
+   "strong",
+   "severe",
+   "extreme"
+  ]
+ }
+}

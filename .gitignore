@@ -1,0 +1,10 @@
+/data/
+/checkpoints/
+/runs/
+/logs/
+/dataset/tasks/
+/dataset/records/
+/dataset/where/
+.venv/
+__pycache__/
+*.pyc
