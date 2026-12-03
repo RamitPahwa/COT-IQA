@@ -111,3 +111,7 @@ cat runs/demo/demo.reasoning.jsonl
 
 The decode-time prompt suffix of the HDR control experiment is read from the environment variable
 `COTIQA_PROMPT_SUFFIX`; leave it unset otherwise.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The base model and the datasets keep their own licences.
