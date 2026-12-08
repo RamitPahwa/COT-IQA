@@ -54,6 +54,17 @@ weights of an 8B model and was run on four 141 GB GPUs; decoding fits on one sma
 
 Download `Qwen/Qwen3-VL-8B-Instruct` to `checkpoints/qwen3-vl-8b-instruct`.
 
+## Pretrained checkpoint
+
+One trained checkpoint (seed 23) is on Hugging Face: https://huggingface.co/ramitpahwa13/COT-IQA
+
+```bash
+hf download ramitpahwa13/COT-IQA --include "seed23/*" --local-dir checkpoints/cotiqa
+CKPT=checkpoints/cotiqa/seed23 bash recipes/3_eval.sh
+```
+
+Pass `--adapter checkpoints/cotiqa/seed23` to `scripts/decode_adapter.py` to use it in the single-image example below.
+
 ## Data
 
 No image or label is redistributed here. Download each set from its authors and place it under `data/`:
